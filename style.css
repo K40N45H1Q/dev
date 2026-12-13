@@ -16,7 +16,7 @@ button.press{background:var(--c);color:#000;transform:scale(.95)}
 #chat{display:none;flex-direction:column;gap:var(--gap,12px);width:100%;height:100%;min-height:0;margin:0;position:relative;z-index:1}
 /* Сообщения: скролл только кнопками, скроллбар скрыт */
 #msgs{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:none;touch-action:none;font-size:8px;line-height:var(--line,1.8);word-break:break-word;display:flex;flex-direction:column;gap:var(--gap,12px);padding:0;scrollbar-width:none}#msgs::-webkit-scrollbar{display:none}
-#msgs div{flex:none;animation:send .3s ease;border-radius:var(--radius,12px);text-shadow:none}
+#msgs div{flex:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;animation:send .3s ease;border-radius:var(--radius,12px);text-shadow:none}
 #sendrow{display:flex;flex-wrap:nowrap;gap:var(--gap,12px)}#sendrow .rel{flex:1;min-width:0}
 #send{width:56px;flex:none;padding:0;display:flex;align-items:center;justify-content:center}
 #dev,#ip{z-index:3;position:absolute;top:24px;color:var(--t);font-size:10px}
