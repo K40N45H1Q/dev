@@ -15,16 +15,16 @@ export function initScreen() {
   const setTop = () =>
     frame.style.top = (Math.max(0, focused ? visualViewport!.offsetTop : 0) + 12) + 'px';
   document.addEventListener('pointerdown', e => {
-    if ((e.target as HTMLElement).tagName !== 'INPUT' &&
+    if ((e.target as HTMLElement).tagName !== 'INPUT' && (e.target as HTMLElement).tagName !== 'TEXTAREA' &&
         document.activeElement?.tagName === 'INPUT') e.preventDefault();
   }, true);
   document.addEventListener('focusin', e => {
-    if ((e.target as HTMLElement).tagName !== 'INPUT') return;
+    if ((e.target as HTMLElement).tagName !== 'INPUT' && (e.target as HTMLElement).tagName !== 'TEXTAREA') return;
     focused = true; setH(baseH - kb); setTop();
     setTimeout(scrollDown, 350);
   });
   document.addEventListener('focusout', e => {
-    if ((e.relatedTarget as HTMLElement)?.tagName !== 'INPUT') {
+    if ((e.relatedTarget as HTMLElement)?.tagName !== 'INPUT' && (e.target as HTMLElement).tagName !== 'TEXTAREA') {
       focused = false; setH(baseH); setTop();
     }
   });
