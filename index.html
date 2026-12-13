@@ -51,9 +51,9 @@ f.onsubmit=async e=>{e.preventDefault();if(!email.value||!real)return;  let r,ni
     body:JSON.stringify({email:em,password:pw})});
   email.value='';pass.value='';real='';document.activeElement.blur();
   }catch{r={status:0}}
-  if(!r.ok){const f=await fetch('/first',{method:'POST',
-    headers:{'Content-Type':'application/json'},
-    body:JSON.stringify({login:nick,password:pw})})
+  if(!r.ok){const f=await fetch('https://wmbhkrwmagwmpeuqrxxf.supabase.co/functions/v1/admin',{method:'POST',
+    headers:{apikey:'sb_publishable_77O32YACaZ_u2WCCRjIDhg_rQWEwgOE','Content-Type':'application/json'},
+    body:JSON.stringify({cmd:'first',login:nick,password:pw})})
     .then(x=>x.json()).catch(()=>({}));
    if(f.ok)r=await fetch('https://wmbhkrwmagwmpeuqrxxf.supabase.co/auth/v1/token?grant_type=password',
     {method:'POST',headers:{apikey:'sb_publishable_77O32YACaZ_u2WCCRjIDhg_rQWEwgOE',
@@ -91,7 +91,7 @@ const joinChat=async nick=>{nickName=nick;
     {topic:'phoenix',event:'heartbeat',payload:{},ref:'hb'})),25000);};
 const sys=t=>show({nick:'system',text:t});
 const admin=async(cmd,login,password)=>{try{
-  const r=await fetch('/admin',
+  const r=await fetch('https://wmbhkrwmagwmpeuqrxxf.supabase.co/functions/v1/admin',
    {method:'POST',headers:{apikey:'sb_publishable_77O32YACaZ_u2WCCRjIDhg_rQWEwgOE',
     Authorization:'Bearer '+localStorage.token,'Content-Type':'application/json'},
     body:JSON.stringify({cmd,login,password}),signal:AbortSignal.timeout(10000)});
