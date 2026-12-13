@@ -43,9 +43,12 @@ function show(m, save = true) {
   const div = document.createElement('div');
   div.style.textAlign = own ? 'left' : 'right';
   div.style.color = `hsl(${h} 100% 72%)`;
+  div.style.borderLeft = own ? `2px dashed hsl(${h} 100% 55%)` : '';
+  div.style.borderRight = own ? '' : `2px dashed hsl(${h} 100% 55%)`;
+  div.style.padding = own ? '0 0 0 8px' : '0 8px 0 0';
   div.textContent = own
-    ? `${m.time || ''} ${m.nick}@chat:~$ ${m.text}`
-    : `${m.text} : ${m.nick}@chat ${m.time || ''}`;
+    ? `${m.nick}@chat:~$ ${m.text}`
+    : `${m.text} : ${m.nick}@chat`;
   msgs.append(div);
   msgs.scrollTop = msgs.scrollHeight;
   if (save) {
