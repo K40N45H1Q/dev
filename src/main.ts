@@ -25,5 +25,6 @@ fetch('https://ipapi.co/json/').then(r => r.json()).then(d => {
     }
   } catch {}
 })();
+if (localStorage.msgap) document.documentElement.style.setProperty('--msgap', localStorage.msgap + 'px');
 if (localStorage.fontsize) $('msgs').style.fontSize = localStorage.fontsize + 'px';
 if (localStorage.token && localStorage.nick) joinChat(localStorage.nick);
