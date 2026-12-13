@@ -47,7 +47,7 @@ function show(m, save = true) {
   div.style.borderLeft = own ? `2px solid ${col}` : '';
   div.style.borderRight = own ? '' : `2px solid ${col}`;
   div.style.padding = '6px 8px';
-  div.style.background = (m.color || `hsl(${h} 100% 55%)`) + '22';
+  div.style.background = `color-mix(in srgb, ${m.color || `hsl(${h} 100% 55%)`} 13%, transparent)`;
   div.textContent = own
     ? `${m.nick}@chat:~$ ${m.text}`
     : `${m.text} : ${m.nick}@chat`;
