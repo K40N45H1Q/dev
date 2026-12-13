@@ -1,7 +1,7 @@
 :root{--c:hsl(135 100% 55%);--t:hsl(135 100% 72%)}
 *{box-sizing:border-box;margin:0;user-select:none;-webkit-user-select:none}
 body{position:fixed;inset:0;overflow:hidden;overscroll-behavior:none;touch-action:none;background:#000;font-family:Hack,monospace}
-#frame{transition:height .3s,top .3s;position:fixed;left:12px;right:12px;top:12px;border:2px solid var(--c);border-radius:12px;box-shadow:0 0 12px var(--c),inset 0 0 12px color-mix(in srgb,var(--c) 25%,transparent);display:flex;justify-content:center;align-items:center;padding:var(--gap,12px)}
+#frame{transition:height .3s,top .3s;position:fixed;left:12px;right:12px;top:12px;border:2px solid var(--c);border-radius:12px;box-shadow:0 0 12px var(--c),inset 0 0 12px color-mix(in srgb,var(--c) 25%,transparent);display:flex;justify-content:center;align-items:center;padding:var(--gap,12px);overflow:hidden}
 form{width:100%;max-width:384px;display:flex;flex-direction:column;gap:var(--gap,12px)}
 input,button{font-family:inherit;width:100%;background:#000;color:var(--t);text-align:center;border:2px solid var(--c);border-radius:12px;box-shadow:0 0 10px color-mix(in srgb,var(--c) 60%,transparent);padding:12px 14px;font-size:16px;line-height:1.6;outline:none}
 input{user-select:text;-webkit-user-select:text;caret-color:transparent}
@@ -23,6 +23,6 @@ button.press{background:var(--c);color:#000;transform:scale(.95)}
 #colors button{flex:1;height:40px;padding:0;border-radius:8px}
 #nav{position:absolute;left:var(--gap,12px);top:var(--gap,12px);display:none;flex-direction:column;gap:var(--gap,12px);z-index:3}#nav button{width:40px;height:40px;padding:0;opacity:.5}
 #suggest{display:none;flex-wrap:wrap;gap:8px}#suggest button{width:auto;padding:6px 10px;font-size:12px}
-#ver{position:absolute;bottom:8px;left:50%;transform:translateX(-50%);color:var(--t);font-size:10px}
+#ver{z-index:3;position:absolute;bottom:8px;left:50%;transform:translateX(-50%);color:var(--t);font-size:10px}
 @keyframes send{from{opacity:0;translate:0 12px}}
 #matrix{position:absolute;inset:0;width:100%;height:100%;border-radius:12px;opacity:.35;pointer-events:none}
