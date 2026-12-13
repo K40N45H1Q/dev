@@ -11,7 +11,7 @@ input::placeholder{color:var(--t);opacity:.4}
 @keyframes blink{50%{opacity:0}}
 button.press{background:var(--c);color:#000;transform:scale(.95)}
 #chat{display:none;flex-direction:column;gap:12px;width:calc(100% + 24px);height:calc(100% + 24px);margin:-12px}
-#msgs{flex:1;overflow:hidden;font-size:8px;line-height:1.8;word-break:break-word;display:flex;flex-direction:column;gap:12px;padding:48px 12px 0;scrollbar-width:none}#msgs::-webkit-scrollbar{display:none}
+#msgs{flex:1;overflow:hidden;font-size:8px;line-height:1.8;word-break:break-word;display:flex;flex-direction:column;gap:12px;padding:12px;scrollbar-width:none}#msgs::-webkit-scrollbar{display:none}
 #msgs div{flex:none;border-radius:8px;text-shadow:0 0 6px currentColor}
 #sendrow{display:flex;gap:12px}
 #send{width:56px;padding:0}
@@ -21,5 +21,6 @@ button.press{background:var(--c);color:#000;transform:scale(.95)}
 #gear{z-index:3;position:absolute;right:8px;bottom:8px;width:40px;height:40px;padding:0;display:flex;align-items:center;justify-content:center}
 #colors{display:none;z-index:2;position:absolute;left:8px;right:56px;bottom:8px;gap:6px}
 #colors button{flex:1;height:40px;padding:0;border-radius:8px}
-#nav{position:absolute;top:8px;left:50%;transform:translateX(-50%);display:none;gap:12px;z-index:3}#nav button{width:40px;height:40px;padding:0}
+#nav{position:absolute;right:12px;bottom:96px;display:none;flex-direction:column;gap:12px;z-index:3}#nav button{width:40px;height:40px;padding:0}
 #suggest{display:none;flex-wrap:wrap;gap:8px}#suggest button{width:auto;padding:6px 10px;font-size:12px}
+#ver{position:absolute;bottom:8px;left:50%;transform:translateX(-50%);color:var(--t);font-size:10px}
