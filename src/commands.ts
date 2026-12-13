@@ -1,7 +1,6 @@
 // Команды чата: доступные всем и root-only (/new, /del, /users)
 import { api, admin, login } from './api';
 import { nick, sys, broadcast, clearChat } from './chat';
-import { openEditor } from './editor';
 import { hue } from './theme';
 
 // Разбор и выполнение команды, system всегда отвечает
@@ -29,9 +28,8 @@ export async function command(v: string) {
     if (!r) return sys('error 0');
     return sys(r.ok ? 'password changed' : 'error ' + r.status);
   }
-  if (c === '/style') { openEditor(); return; }
   if (c === '/help') {
-    const base = '/help /style /passwd old new /amnesia /logout';
+    const base = '/help /passwd old new /amnesia /logout';
     return sys(nick === 'root' ? base + ' /new login /del login /users' : base);
   }
   if (!['/users', '/new', '/del'].includes(c)) return sys('unknown command');
