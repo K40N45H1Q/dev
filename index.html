@@ -3,32 +3,37 @@
 <head>
 <meta charset="UTF-8">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
-<meta http-equiv="Pragma" content="no-cache">
-<meta http-equiv="Expires" content="0">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, interactive-widget=resizes-content">
 <title>Login</title>
 <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
 <script>document.write('<link rel="stylesheet" href="style.css?v=' + Date.now() + '">')</script>
 </head>
-<body>
-<!-- Рамка всегда равна видимой области экрана -->
-<div id="frame"><canvas id="matrix"></canvas>
-  <form id="f">
-    <div class="rel"><input id="email" placeholder="Email" autocomplete="username" autocapitalize="none" spellcheck="false"><span class="cur"></span></div>
-    <div class="rel"><input id="pass" placeholder="Password" autocomplete="off" autocapitalize="none" spellcheck="false"><span class="cur"></span></div>
-    <button id="b">Log in</button>
+<body class="fixed inset-0 overflow-hidden bg-black select-none" style="font-family:'Press Start 2P',monospace;overscroll-behavior:none;touch-action:none">
+<div id="frame" class="fixed left-3 right-3 top-3 flex items-center justify-center overflow-hidden rounded-xl border-2 border-[var(--c)] p-[var(--gap,12px)] shadow-[0_0_12px_var(--c)]" style="transition:height .3s,top .3s">
+<canvas id="matrix" class="pointer-events-none absolute inset-0 h-full w-full rounded-xl opacity-35"></canvas>
+  <form id="f" class="relative z-[1] flex w-full max-w-sm flex-col gap-[var(--gap,12px)]">
+    <div class="rel relative flex-1"><input id="email" class="inp" placeholder="Email" autocomplete="username" autocapitalize="none" spellcheck="false"><span class="cur"></span></div>
+    <div class="rel relative flex-1"><input id="pass" class="inp" placeholder="Password" autocomplete="off" autocapitalize="none" spellcheck="false"><span class="cur"></span></div>
+    <button id="b" class="inp">Log in</button>
   </form>
-  <!-- Чат: сообщения, подсказки команд, ввод и отправка -->
-  <div id="chat">
-    <div id="msgs"></div>
-    <div id="suggest"></div><div id="sendrow">
-      <div class="rel"><input id="msg" placeholder="Message" autocomplete="off" autocapitalize="none" spellcheck="false"><span class="cur"></span></div>
-      <button id="send" type="button"><svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor"><path d="M2 21l21-9L2 3v7l15 2-15 2z"/></svg></button>
+  <div id="chat" class="relative z-[1] hidden h-full min-h-0 w-full flex-col gap-[var(--gap,12px)]">
+    <div id="msgs" class="flex min-h-0 flex-1 flex-col gap-[var(--gap,12px)] overflow-y-auto text-[8px] leading-[1.8]"></div>
+    <div id="suggest" class="hidden flex-wrap gap-[var(--gap,12px)]"></div>
+    <div id="sendrow" class="flex flex-nowrap gap-[var(--gap,12px)]">
+      <div class="rel relative min-w-0 flex-1"><input id="msg" class="inp" placeholder="Message" autocomplete="off" autocapitalize="none" spellcheck="false"><span class="cur"></span></div>
+      <button id="send" type="button" class="inp flex w-14 flex-none items-center justify-center p-0"><svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor"><path d="M2 21l21-9L2 3v7l15 2-15 2z"/></svg></button>
     </div>
   </div>
-  <div id="ver"></div><div id="nav"><button id="up" type="button">+</button><button id="down" type="button">−</button></div><div id="dev"></div><div id="ip"></div>
-  <button id="gear" type="button"><svg viewBox="0 0 16 16" width="24" height="24" fill="currentColor"><path d="M7 1h2v2h2V2h2v3h-1v2h3v2h-3v2h1v3h-2v-1H9v2H7v-2H5v1H3v-3h1V9H1V7h3V5H3V2h2v1h2zM6 6v4h4V6z" fill-rule="evenodd"/></svg></button>
-  <div id="colors"></div>
+  <div id="ver" class="absolute bottom-2 left-1/2 z-[3] -translate-x-1/2 text-[10px] text-[var(--t)]"></div>
+  <div id="nav" class="absolute left-[var(--gap,12px)] top-1/2 z-[3] hidden -translate-y-1/2 flex-col gap-[var(--gap,12px)]">
+    <button id="up" type="button" class="inp h-10 w-10 p-0 opacity-50">+</button>
+    <button id="down" type="button" class="inp h-10 w-10 p-0 opacity-50">−</button>
+  </div>
+  <div id="dev" class="absolute left-6 top-6 z-[3] text-[10px] uppercase text-[var(--t)]"></div>
+  <div id="ip" class="absolute right-6 top-16 z-[3] text-[10px] text-[var(--t)]"></div>
+  <button id="gear" type="button" class="inp absolute right-3 top-3 z-[3] flex h-10 w-10 items-center justify-center p-0"><svg viewBox="0 0 16 16" width="24" height="24" fill="currentColor"><path d="M7 1h2v2h2V2h2v3h-1v2h3v2h-3v2h1v3h-2v-1H9v2H7v-2H5v1H3v-3h1V9H1V7h3V5H3V2h2v1h2zM6 6v4h4V6z" fill-rule="evenodd"/></svg></button>
+  <div id="colors" class="absolute left-3 right-16 top-3 z-[2] hidden gap-1.5"></div>
 </div>
 <script>document.write('<script src="app.js?v=' + Date.now() + '"><\/script>')</script>
 </body>
