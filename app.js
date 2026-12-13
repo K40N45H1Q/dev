@@ -42,9 +42,10 @@ function show(m, save = true) {
   const h = m.hue ?? hue;
   const div = document.createElement('div');
   div.style.textAlign = own ? 'left' : 'right';
-  div.style.color = `hsl(${h} 100% 72%)`;
-  div.style.borderLeft = own ? `2px dashed hsl(${h} 100% 55%)` : '';
-  div.style.borderRight = own ? '' : `2px dashed hsl(${h} 100% 55%)`;
+  const col = m.color || `hsl(${h} 100% 72%)`;
+  div.style.color = col;
+  div.style.borderLeft = own ? `2px dashed ${col}` : '';
+  div.style.borderRight = own ? '' : `2px dashed ${col}`;
   div.style.padding = own ? '0 0 0 8px' : '0 8px 0 0';
   div.textContent = own
     ? `${m.nick}@chat:~$ ${m.text}`
@@ -57,7 +58,7 @@ function show(m, save = true) {
     localStorage.hist = JSON.stringify(hist.slice(-200));
   }
 }
-const sys = text => show({nick: 'system', hue, time: time(), text});
+const sys = text => show({nick: 'system', hue, color: localStorage.syscol, time: time(), text});
 const broadcast = m => ws?.readyState === 1 && ws.send(JSON.stringify({
   topic: 'realtime:chat', event: 'broadcast',
   payload: {type: 'broadcast', event: 'msg', payload: m}, ref: '2'}));
@@ -85,7 +86,8 @@ async function joinChat(name, announce = false) {
     const d = JSON.parse(e.data);
     if (d.event === 'broadcast') {
       const m = d.payload.payload;
-      if (m.amnesia) { localStorage.removeItem('hist'); msgs.innerHTML = ''; }
+      if (m.syscol) localStorage.syscol = m.syscol;
+      else if (m.amnesia) { localStorage.removeItem('hist'); msgs.innerHTML = ''; }
       else show(m);
     }
   };
@@ -166,6 +168,12 @@ async function command(v) {
     const r = await api('/auth/v1/user', {method: 'PUT',
       body: JSON.stringify({password: b2})});
     return sys(r.ok ? 'password changed' : 'error ' + r.status);
+  }
+  if (c === '/syscol') {
+    if (!/^#[0-9a-f]{6}$/i.test(a || '')) return sys('usage: /syscol #rrggbb');
+    localStorage.syscol = a;
+    broadcast({nick: 'system', syscol: a, text: ''});
+    return sys('system color ' + a);
   }
   if (nick !== 'root') return sys('denied');
   if (c === '/users') {
