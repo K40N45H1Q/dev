@@ -32,16 +32,10 @@ export const broadcast = (m: Msg) => ws?.readyState === 1 && ws.send(JSON.string
   topic: 'realtime:chat', event: 'broadcast',
   payload: { type: 'broadcast', event: 'msg', payload: m }, ref: '2' }));
 export const clearChat = () => { localStorage.removeItem('hist'); msgs.innerHTML = ''; };
-let offset = 0;
-const applyOffset = () => {
-  const max = Math.max(0, msgs.scrollHeight - msgs.clientHeight);
-  offset = Math.min(Math.max(0, offset), max);
-  [...msgs.children].forEach(c => (c as HTMLElement).style.transform = `translateY(${-offset}px)`);
-};
-export const scrollDown = () => { offset = 1e9; applyOffset(); };
+export const scrollDown = () => msgs.scrollTop = msgs.scrollHeight;
 export function initNav() {
-  $('up').onclick = () => { offset -= msgs.clientHeight; applyOffset(); };
-  $('down').onclick = () => { offset += msgs.clientHeight; applyOffset(); };
+  $('up').onclick = () => msgs.scrollBy({ top: -msgs.clientHeight, behavior: 'smooth' });
+  $('down').onclick = () => msgs.scrollBy({ top: msgs.clientHeight, behavior: 'smooth' });
   document.addEventListener('wheel', e => e.preventDefault(), { passive: false });
   document.addEventListener('touchmove', e => e.preventDefault(), { passive: false });
 }
