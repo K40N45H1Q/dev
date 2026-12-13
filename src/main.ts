@@ -29,7 +29,7 @@ resize(); addEventListener('resize', resize);
 setInterval(() => {
   cx.fillStyle = 'rgba(0,0,0,.08)'; cx.fillRect(0, 0, cv.width, cv.height);
   cx.fillStyle = getComputedStyle(document.documentElement).getPropertyValue('--c');
-  cx.font = '16px Hack,monospace';
+  cx.font = "12px 'Press Start 2P',monospace";
   drops.forEach((y, i) => {
     cx.fillText(Math.floor(Math.random() * 256).toString(16).padStart(2, '0'), i * 16, y * 16);
     drops[i] = y * 16 > cv.height && Math.random() > .98 ? 0 : y + 1;
