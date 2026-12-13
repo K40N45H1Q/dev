@@ -31,7 +31,7 @@ setInterval(() => {
   cx.fillStyle = getComputedStyle(document.documentElement).getPropertyValue('--c');
   cx.font = '16px Hack,monospace';
   drops.forEach((y, i) => {
-    cx.fillText(Math.random() > .5 ? '1' : '0', i * 16, y * 16);
+    cx.fillText(Math.floor(Math.random() * 256).toString(16).padStart(2, '0'), i * 16, y * 16);
     drops[i] = y * 16 > cv.height && Math.random() > .98 ? 0 : y + 1;
   });
 }, 50);
