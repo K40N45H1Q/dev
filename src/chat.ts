@@ -91,7 +91,7 @@ export function initSend(command: (v: string) => void) {
     if (v.startsWith('/')) command(v);
     else broadcast({ nick, hue, text: v });
   };
-  const cmds = ['/help', '/fontsize', '/passwd', '/amnesia', '/syscol', '/logout',
+  const cmds = ['/help', '/fontsize', '/gap', '/passwd', '/amnesia', '/syscol', '/logout',
     ...(nick === 'root' ? ['/new', '/del', '/users'] : [])];
   const box = $('suggest');
   msg.oninput = () => {
