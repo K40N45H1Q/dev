@@ -33,11 +33,17 @@ export const broadcast = (m: Msg) => ws?.readyState === 1 && ws.send(JSON.string
   payload: { type: 'broadcast', event: 'msg', payload: m }, ref: '2' }));
 export const clearChat = () => { localStorage.removeItem('hist'); msgs.innerHTML = ''; };
 export const scrollDown = () => msgs.scrollTop = msgs.scrollHeight;
+export function initNav() {
+  $('up').onclick = () => msgs.scrollBy({ top: -msgs.clientHeight, behavior: 'smooth' });
+  $('down').onclick = () => msgs.scrollBy({ top: msgs.clientHeight, behavior: 'smooth' });
+  msgs.addEventListener('wheel', e => e.preventDefault(), { passive: false });
+  msgs.addEventListener('touchmove', e => e.preventDefault(), { passive: false });
+}
 
 export async function joinChat(name: string, announce = false) {
   nick = name;
   $('f').style.display = 'none'; $('chat').style.display = 'flex';
-  $('gear').style.display = $('colors').style.display = 'none';
+  $('gear').style.display = $('colors').style.display = 'none'; $('nav').style.display = 'flex';
   $('ip').style.display = $('dev').style.display = 'none';
   JSON.parse(localStorage.hist || '[]')
     .filter((m: Msg) => !/ joined$/.test(m.text)).forEach((m: Msg) => show(m, false));
