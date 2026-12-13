@@ -3,9 +3,9 @@
 *{box-sizing:border-box;margin:0;user-select:none;-webkit-user-select:none}
 body{position:fixed;inset:0;overflow:hidden;overscroll-behavior:none;touch-action:none;background:#000;font-family:'Press Start 2P',monospace}
 /* Рамка видимой области с glow и радиусом */
-#frame{transition:height .3s,top .3s;position:fixed;left:12px;right:12px;top:12px;border:2px solid var(--c);border-radius:12px;box-shadow:0 0 12px var(--c),inset 0 0 12px color-mix(in srgb,var(--c) 25%,transparent);display:flex;justify-content:center;align-items:center;padding:var(--gap,12px);overflow:hidden}
+#frame{transition:height .3s,top .3s;position:fixed;left:12px;right:12px;top:12px;border:var(--border,2px) solid var(--c);border-radius:var(--radius,12px);box-shadow:0 0 var(--glow,12px) var(--c),inset 0 0 var(--glow,12px) color-mix(in srgb,var(--c) 25%,transparent);display:flex;justify-content:center;align-items:center;padding:var(--gap,12px);overflow:hidden}
 form{position:relative;z-index:1;width:100%;max-width:384px;display:flex;flex-direction:column;gap:var(--gap,12px)}
-input,button{font-family:inherit;width:100%;background:#000;color:var(--t);text-align:center;border:2px solid var(--c);border-radius:12px;box-shadow:0 0 10px color-mix(in srgb,var(--c) 60%,transparent);padding:12px 14px;font-size:16px;line-height:1.6;outline:none}
+input,button{font-family:inherit;width:100%;background:#000;color:var(--t);text-align:center;border:var(--border,2px) solid var(--c);border-radius:var(--radius,12px);box-shadow:0 0 var(--glow,12px) color-mix(in srgb,var(--c) 60%,transparent);padding:12px 14px;font-size:16px;line-height:1.6;outline:none}
 input{user-select:text;-webkit-user-select:text;caret-color:transparent}
 input::placeholder{color:var(--t);opacity:.4}
 .rel{position:relative;flex:1}
@@ -15,8 +15,8 @@ button.press{background:var(--c);color:#000;transform:scale(.95)}
 /* Чат на всю рамку, min-height:0 чтобы ввод не уезжал */
 #chat{display:none;flex-direction:column;gap:var(--gap,12px);width:100%;height:100%;min-height:0;margin:0;position:relative;z-index:1}
 /* Сообщения: скролл только кнопками, скроллбар скрыт */
-#msgs{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:none;touch-action:none;font-size:8px;line-height:1.8;word-break:break-word;display:flex;flex-direction:column;gap:var(--gap,12px);padding:0;scrollbar-width:none}#msgs::-webkit-scrollbar{display:none}
-#msgs div{flex:none;animation:send .3s ease;border-radius:8px;text-shadow:0 0 8px currentColor,0 0 2px currentColor}
+#msgs{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:none;touch-action:none;font-size:8px;line-height:var(--line,1.8);word-break:break-word;display:flex;flex-direction:column;gap:var(--gap,12px);padding:0;scrollbar-width:none}#msgs::-webkit-scrollbar{display:none}
+#msgs div{flex:none;animation:send .3s ease;border-radius:var(--radius,12px);text-shadow:0 0 var(--glow,12px) currentColor,0 0 2px currentColor}
 #sendrow{display:flex;flex-wrap:nowrap;gap:var(--gap,12px)}#sendrow .rel{flex:1;min-width:0}
 #send{width:56px;flex:none;padding:0;display:flex;align-items:center;justify-content:center}
 #dev,#ip{z-index:3;position:absolute;top:24px;color:var(--t);font-size:10px}
@@ -26,9 +26,9 @@ button.press{background:var(--c);color:#000;transform:scale(.95)}
 #colors{display:none;z-index:2;position:absolute;left:12px;right:64px;top:12px;gap:6px}
 #colors button{flex:1;height:40px;padding:0;border-radius:8px;opacity:0;transform:scale(.5);transition:opacity .2s,transform .2s}#colors.open button{opacity:1;transform:scale(1)}
 /* Кнопки скролла +/− по центру левого края, полупрозрачные */
-#nav{position:absolute;left:var(--gap,12px);top:50%;transform:translateY(-50%);display:none;flex-direction:column;gap:var(--gap,12px);z-index:3}#nav button{width:40px;height:40px;padding:0;opacity:.5}
+#nav{position:absolute;left:var(--gap,12px);top:50%;transform:translateY(-50%);display:none;flex-direction:column;gap:var(--gap,12px);z-index:3}#nav button{width:40px;height:40px;padding:0;opacity:var(--navop,.5)}
 #suggest{display:none;flex-wrap:wrap;gap:var(--gap,12px)}#suggest button{width:auto;padding:6px 10px;font-size:12px}
 #ver{z-index:3;position:absolute;bottom:8px;left:50%;transform:translateX(-50%);color:var(--t);font-size:10px}
 @keyframes send{from{opacity:0;translate:0 12px}}
 /* Матрица из байтов на фоне внутри рамки */
-#matrix{position:absolute;inset:0;width:100%;height:100%;border-radius:12px;opacity:.35;pointer-events:none}
+#matrix{position:absolute;inset:0;width:100%;height:100%;border-radius:12px;opacity:var(--matrixop,.35);pointer-events:none}
