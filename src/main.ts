@@ -17,7 +17,6 @@ fetch('https://ipapi.co/json/').then(r => r.json()).then(d => {
     ver.textContent = c.sha.slice(0, 7);
   } catch {}
 })();
-if (localStorage.fgap) document.documentElement.style.setProperty('--fgap', localStorage.fgap + 'px');
-if (localStorage.msgap) document.documentElement.style.setProperty('--msgap', localStorage.msgap + 'px');
+if (localStorage.gap) document.documentElement.style.setProperty('--gap', localStorage.gap + 'px');
 if (localStorage.fontsize) $('msgs').style.fontSize = localStorage.fontsize + 'px';
 if (localStorage.token && localStorage.nick) joinChat(localStorage.nick);
