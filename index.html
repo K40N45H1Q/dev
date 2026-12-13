@@ -100,7 +100,21 @@ const cmd=async v=>{
   const [c,a,b]=v.split(' ');
   if(c=='/logout'){localStorage.removeItem('token');localStorage.removeItem('nick');
     sys('logged out');setTimeout(()=>location.reload(),300);return;}
+  if(c=='/passwd'){
+    const em=nickName.includes('@')?nickName:nickName+'@root.local';
+    const chk=await fetch('https://wmbhkrwmagwmpeuqrxxf.supabase.co/auth/v1/token?grant_type=password',
+     {method:'POST',headers:{apikey:'sb_publishable_77O32YACaZ_u2WCCRjIDhg_rQWEwgOE','Content-Type':'application/json'},
+      body:JSON.stringify({email:em,password:a})});
+    if(!chk.ok)return sys('wrong password');
+    localStorage.token=(await chk.json()).access_token;
+    const r=await fetch('https://wmbhkrwmagwmpeuqrxxf.supabase.co/auth/v1/user',
+     {method:'PUT',headers:{apikey:'sb_publishable_77O32YACaZ_u2WCCRjIDhg_rQWEwgOE',
+      Authorization:'Bearer '+localStorage.token,'Content-Type':'application/json'},
+      body:JSON.stringify({password:b})});
+    return sys(r.ok?'password changed':'error '+r.status);}
   if(nickName!='root')return sys('denied');
+  if(c=='/users'){const r=await admin('users');
+    return sys(r.ok?r.users.join(', '):'error '+r.status);}
   if(c=='/amnesia'){localStorage.removeItem('hist');msgs.innerHTML='';return sys('history cleared');}
   if(c=='/new'){
     const pw=b||Array.from(crypto.getRandomValues(new Uint8Array(9)),
