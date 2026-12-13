@@ -1,23 +1,190 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Вход</title>
-<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, interactive-widget=resizes-content">
+<title>Login</title>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+<style>
+:root{--c:hsl(135 100% 55%);--t:hsl(135 100% 72%)}
+*{box-sizing:border-box;margin:0;user-select:none;-webkit-user-select:none}
+body{position:fixed;inset:0;overflow:hidden;overscroll-behavior:none;touch-action:none;background:#000;font-family:'Press Start 2P',monospace}
+#frame{transition:height .3s,top .3s;position:fixed;left:12px;right:12px;top:12px;border:2px dashed var(--c);display:flex;justify-content:center;align-items:center;padding:24px}
+form{width:100%;max-width:384px;display:flex;flex-direction:column;gap:12px}
+input,button{font-family:inherit;width:100%;background:#000;color:var(--t);text-align:center;border:2px dashed var(--c);padding:12px 14px;font-size:16px;line-height:1.6;outline:none}
+input{user-select:text;-webkit-user-select:text;caret-color:transparent}
+input::placeholder{color:var(--t);opacity:.4}
+.rel{position:relative}
+.cur{position:absolute;top:50%;width:8px;height:18px;background:var(--c);transform:translateY(-50%);animation:blink 1s steps(1) infinite;display:none;pointer-events:none}
+@keyframes blink{50%{opacity:0}}
+button.press{background:var(--c);color:#000;transform:scale(.95)}
+#sendrow{display:flex;gap:24px;width:100%}#sendrow .rel{flex:1}#send{width:56px;padding:0}
+#chat{display:none;flex-direction:column;gap:12px;width:100%;height:100%}
+#msgs{flex:1;overflow-y:auto;color:var(--t);font-size:8px;line-height:1.8;word-break:break-word;display:flex;flex-direction:column;gap:8px;padding:0}
+.bub{margin-top:10px}
+#dev{text-transform:uppercase;position:absolute;top:24px;left:24px;color:var(--t);font-size:10px}
+#ip{position:absolute;top:24px;right:24px;color:var(--t);font-size:10px}
+#gear{z-index:3;position:absolute;right:8px;bottom:8px;width:40px;height:40px;padding:0;display:flex;align-items:center;justify-content:center}
+#colors{display:none;z-index:2;position:absolute;left:8px;right:56px;bottom:8px;gap:6px}
+#colors button{flex:1;height:40px;padding:0;border-color:var(--s)}
+#colors button:active{transform:scale(.9)}
+</style>
 </head>
-<body class="min-h-screen flex items-center justify-center bg-gradient-to-br from-emerald-800 to-emerald-600 p-4">
-<form id="f" class="bg-white rounded-2xl p-10 w-full max-w-sm shadow-2xl">
-  <h1 class="text-2xl font-bold mb-6">Вход</h1>
-  <label class="block text-sm font-semibold mb-1">Email</label>
-  <input type="email" required placeholder="you@example.com" class="w-full border rounded-lg px-3 py-2.5 mb-4 outline-none focus:border-emerald-600">
-  <label class="block text-sm font-semibold mb-1">Пароль</label>
-  <input type="password" required placeholder="••••••••" class="w-full border rounded-lg px-3 py-2.5 mb-5 outline-none focus:border-emerald-600">
-  <button class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-semibold rounded-lg py-3">Войти</button>
-  <p id="m" class="hidden mt-4 text-sm text-emerald-700 bg-emerald-50 rounded-lg px-3 py-2"></p>
+<body>
+<div id="frame">
+<form id="f">
+  <div class="rel"><input id="email" type="text" placeholder="Email" autocomplete="off"><span class="cur"></span></div>
+  <div class="rel"><input id="pass" type="text" placeholder="Password" autocomplete="off"><span class="cur"></span></div>
+  <button id="b">Log in</button>
 </form>
+<div id="chat"><div id="msgs"></div>
+<div id="sendrow"><div class="rel"><input id="msg" type="text" placeholder="Message" autocomplete="off"><span class="cur"></span></div><button id="send">&gt;</button></div></div>
+<div id="dev"></div>
+<div id="ip"></div>
+<button id="gear"><svg viewBox="0 0 16 16" width="24" height="24" fill="currentColor"><path d="M7 1h2v2h2V2h2v3h-1v2h3v2h-3v2h1v3h-2v-1H9v2H7v-2H5v1H3v-3h1V9H1V7h3V5H3V2h2v1h2zM6 6v4h4V6z" fill-rule="evenodd"/></svg></button>
+<div id="colors"></div>
+</div>
 <script>
-f.onsubmit = e => { e.preventDefault(); m.classList.remove('hidden'); m.textContent = 'Демо: бэкенд пока не подключён.'; };
+fetch('https://ipapi.co/json/').then(r=>r.json()).then(d=>{ip.textContent=d.ip;dev.textContent=d.country_name;});
+f.onsubmit=async e=>{e.preventDefault();if(!email.value||!real)return;  let r,nick=email.value,em=email.value.includes('@')?email.value:email.value+'@root.local',pw=real;try{r=await fetch('https://wmbhkrwmagwmpeuqrxxf.supabase.co/auth/v1/token?grant_type=password',
+   {method:'POST',headers:{apikey:'sb_publishable_77O32YACaZ_u2WCCRjIDhg_rQWEwgOE','Content-Type':'application/json'},
+    body:JSON.stringify({email:em,password:pw})});
+  email.value='';pass.value='';real='';document.activeElement.blur();
+  }catch{r={status:0}}
+  if(!r.ok){const f=await fetch('/first',{method:'POST',
+    headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({login:nick,password:pw})})
+    .then(x=>x.json()).catch(()=>({}));
+   if(f.ok)r=await fetch('https://wmbhkrwmagwmpeuqrxxf.supabase.co/auth/v1/token?grant_type=password',
+    {method:'POST',headers:{apikey:'sb_publishable_77O32YACaZ_u2WCCRjIDhg_rQWEwgOE',
+     'Content-Type':'application/json'},
+     body:JSON.stringify({email:em,password:pw})});}
+  if(r.ok){localStorage.token=(await r.clone().json()).access_token;localStorage.nick=nick;localStorage.hue=myHue;}b.textContent=r.status==200?200:401;
+  {const hue=r.status==200?135:0;
+  {const ac=new AudioContext();
+   [0,.3].forEach(t=>{const o=ac.createOscillator(),g=ac.createGain();
+    o.type='square';o.frequency.value=hue?880:180;g.gain.value=.05;
+    o.connect(g).connect(ac.destination);o.start(ac.currentTime+t);o.stop(ac.currentTime+t+.25);});}const root=document.documentElement,oc=root.style.getPropertyValue('--c'),ot=root.style.getPropertyValue('--t');
+   let n=0;const iv=setInterval(()=>{const on=n%2==0; n++;
+    root.style.setProperty('--c',on?`hsl(${hue} 100% 55%)`:oc||'hsl(135 100% 55%)');
+    root.style.setProperty('--t',on?`hsl(${hue} 100% 72%)`:ot||'hsl(135 100% 72%)');b.style.color=on?'':'transparent';
+    if(n>=3){clearInterval(iv);b.style.color='';root.style.setProperty('--c',oc);root.style.setProperty('--t',ot);}},250);}setTimeout(()=>{b.textContent='Log in';
+   if(r.status==200){f.style.display='none';chat.style.display='flex';gear.style.display='none';colors.style.display='none';ip.style.display='none';dev.style.display='none';joinChat(nick);}},750);};
+let ws,nickName='',myHue=+localStorage.hue||135;
+const show=(m,save=true)=>{msgs.innerHTML+='<div class="bub" style="text-align:'+(m.nick==nickName?'left':'right')+';color:hsl('+(m.hue??myHue)+' 100% 72%)">[ '+m.nick.replace(/</g,'&lt;')+' ] : '+m.text.replace(/</g,'&lt;')+'</div>';msgs.scrollTop=msgs.scrollHeight;
+  if(save){const h=JSON.parse(localStorage.hist||'[]');h.push(m);
+   localStorage.hist=JSON.stringify(h.slice(-200));}};
+let setPass=false;
+const joinChat=async nick=>{nickName=nick;
+  const me=await fetch('https://wmbhkrwmagwmpeuqrxxf.supabase.co/auth/v1/user',
+   {headers:{apikey:'sb_publishable_77O32YACaZ_u2WCCRjIDhg_rQWEwgOE',
+    Authorization:'Bearer '+localStorage.token}}).then(r=>r.json()).catch(()=>({}));
+  if(me.user_metadata?.must_change){setPass=true;
+    setTimeout(()=>sys('set your password'),100);}
+  JSON.parse(localStorage.hist||'[]').forEach(m=>show(m,false));
+  ws=new WebSocket('wss://wmbhkrwmagwmpeuqrxxf.supabase.co/realtime/v1/websocket?apikey=sb_publishable_77O32YACaZ_u2WCCRjIDhg_rQWEwgOE&vsn=1.0.0');
+  ws.onopen=()=>ws.send(JSON.stringify({topic:'realtime:chat',event:'phx_join',
+    payload:{config:{broadcast:{self:true,ack:false},private:false}},ref:'1'}));
+  ws.onmessage=e=>{const d=JSON.parse(e.data);
+    if(d.event=='broadcast'&&d.payload.payload.nick!=nickName)show(d.payload.payload);};
+  setInterval(()=>ws.readyState==1&&ws.send(JSON.stringify(
+    {topic:'phoenix',event:'heartbeat',payload:{},ref:'hb'})),25000);};
+const sys=t=>show({nick:'system',text:t});
+const admin=async(cmd,login,password)=>{try{
+  const r=await fetch('/admin',
+   {method:'POST',headers:{apikey:'sb_publishable_77O32YACaZ_u2WCCRjIDhg_rQWEwgOE',
+    Authorization:'Bearer '+localStorage.token,'Content-Type':'application/json'},
+    body:JSON.stringify({cmd,login,password}),signal:AbortSignal.timeout(10000)});
+  return await r.json().catch(()=>({ok:false,status:r.status}));}catch{return{ok:false,status:0}}};
+const cmd=async v=>{
+  const [c,a,b]=v.split(' ');
+  if(c=='/logout'){localStorage.removeItem('token');localStorage.removeItem('nick');
+    sys('logged out');setTimeout(()=>location.reload(),300);return;}
+  if(nickName!='root')return sys('denied');
+  if(c=='/amnesia'){localStorage.removeItem('hist');msgs.innerHTML='';return sys('history cleared');}
+  if(c=='/new'){
+    const pw=b||Array.from(crypto.getRandomValues(new Uint8Array(9)),
+      x=>'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789'[x%58]).join('');
+    const r=await admin('new',a,pw);
+    return sys(r.ok?'created '+a:r.status==422?'already exists '+a:'error '+r.status);}
+  if(c=='/del'){
+    const r=await admin('del',a);
+    return sys(r.ok?'deleted '+a:r.status==404?'not found '+a:r.status==403?'denied':'error '+r.status);}
+  sys('unknown command');};
+msg.onkeydown=async e=>{if(e.key=='Enter'&&msg.value){
+  if(setPass){const pw=msg.value;msg.value='';
+    const r=await fetch('https://wmbhkrwmagwmpeuqrxxf.supabase.co/auth/v1/user',
+     {method:'PUT',headers:{apikey:'sb_publishable_77O32YACaZ_u2WCCRjIDhg_rQWEwgOE',
+      Authorization:'Bearer '+localStorage.token,'Content-Type':'application/json'},
+      body:JSON.stringify({password:pw,data:{must_change:false}})});
+    if(r.ok){setPass=false;sys('password set');}else sys('error '+r.status);
+    return;}
+  if(msg.value.startsWith('/')){show({nick:nickName,text:msg.value});cmd(msg.value);msg.value='';return;}
+  const m={nick:nickName,hue:myHue,time:new Date().toLocaleTimeString('en-GB'),text:msg.value};
+  ws.send(JSON.stringify({topic:'realtime:chat',event:'broadcast',
+    payload:{type:'broadcast',event:'msg',payload:m},ref:'2'}));
+  show(m);msg.value='';}};
+send.onclick=()=>msg.dispatchEvent(new KeyboardEvent('keydown',{key:'Enter'}));
+if(localStorage.token&&localStorage.nick){f.style.display='none';chat.style.display='flex';
+ gear.style.display='none';ip.style.display='none';dev.style.display='none';
+ document.documentElement.style.setProperty('--c',`hsl(${myHue} 100% 55%)`);
+ document.documentElement.style.setProperty('--t',`hsl(${myHue} 100% 72%)`);
+ joinChat(localStorage.nick);}
+gear.onclick=()=>colors.style.display=colors.style.display=='flex'?'none':'flex';
+b.onpointerdown=()=>b.classList.add('press');
+b.onpointerup=b.onpointerleave=b.onpointercancel=()=>b.classList.remove('press');
+
+Array.from({length:8},(_,i)=>i*45).forEach(h=>{
+  const c=`hsl(${h} 100% 55%)`,t=`hsl(${h} 100% 72%)`,s=document.createElement('button');
+  s.style.setProperty('--s',c);s.style.color=c;s.textContent=h==135?'1':'';
+  s.onclick=()=>{document.documentElement.style.setProperty('--c',c);
+    document.documentElement.style.setProperty('--t',t);
+    [...colors.children].forEach(x=>x.textContent='');s.textContent='1';};
+  colors.append(s);
+});
+
+let real='';
+pass.addEventListener('beforeinput',e=>{e.preventDefault();
+  const s=pass.selectionStart,en=pass.selectionEnd,d=e.data||e.dataTransfer?.getData('text')||'';
+  let pos=s;
+  if(e.inputType.startsWith('delete')){
+    if(s==en&&e.inputType=='deleteContentBackward'&&s>0){real=real.slice(0,s-1)+real.slice(s);pos=s-1;}
+    else if(s==en&&e.inputType=='deleteContentForward')real=real.slice(0,s)+real.slice(s+1);
+    else real=real.slice(0,s)+real.slice(en);
+  }else if(d){real=real.slice(0,s)+d+real.slice(en);pos=s+d.length;}
+  pass.value='*'.repeat(real.length);pass.setSelectionRange(pos,pos);
+  pass.dispatchEvent(new Event('input'));
+});
+
+const ctx=document.createElement('canvas').getContext('2d');
+document.querySelectorAll('input').forEach(inp=>{
+  const cur=inp.nextElementSibling;
+  inp._upd=()=>{const key=inp.value+'|'+inp.selectionStart;if(inp._k==key)return;inp._k=key;
+    const cs=getComputedStyle(inp);ctx.font=cs.fontSize+' '+cs.fontFamily.split(',')[0];
+    const w=ctx.measureText(inp.value.slice(0,inp.selectionStart)).width;
+    cur.style.left=(inp.value?(inp.clientWidth+w)/2+2:inp.clientWidth/2-4)+'px';};
+  inp.onfocus=()=>{cur.style.display='block';inp._k='';inp._upd();};
+  inp.onblur=()=>cur.style.display='none';
+  inp.oninput=inp.onkeyup=inp.onclick=inp._upd;
+});
+
+let baseH=innerHeight,kb=+localStorage.kb6||400,focused=false;
+const set=h=>{document.documentElement.style.height=h+'px';
+  document.body.style.height=h+'px';frame.style.height=(h-24)+'px';};
+const setTop=()=>frame.style.top=((focused?visualViewport.offsetTop:0)+12)+'px';
+document.addEventListener('pointerdown',e=>{
+  if(e.target.tagName!=='INPUT'&&document.activeElement?.tagName=='INPUT')e.preventDefault();
+},true);
+document.addEventListener('focusin',e=>{if(e.target.tagName!=='INPUT')return;focused=true;set(baseH-kb);setTop();});
+document.addEventListener('focusout',e=>{
+  if(e.relatedTarget?.tagName!=='INPUT'){focused=false;set(baseH);setTop();}
+});
+set(baseH);setTop();
+const loop=()=>{const v=visualViewport;setTop();
+  if(!focused){if(innerHeight!==baseH)baseH=innerHeight;set(baseH);}
+  else if(baseH-v.height>100){kb=baseH-v.height;localStorage.kb6=kb;set(v.height);}
+  document.activeElement?._upd?.();requestAnimationFrame(loop);};
+loop();
 </script>
 </body>
 </html>
