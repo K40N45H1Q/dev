@@ -1,3 +1,4 @@
+// Экран входа: маска пароля звёздочками, звук и мигание 200/401
 import { $ } from './config';
 import { api, login } from './api';
 import { hue, theme } from './theme';
@@ -5,12 +6,13 @@ import { joinChat } from './chat';
 
 const f = $<HTMLFormElement>('f'), email = $<HTMLInputElement>('email'),
       pass = $<HTMLInputElement>('pass'), b = $<HTMLButtonElement>('b');
-let real = '';
+let real = '', busy = false;
 
+// Ответ кнопкой: код, два бипа и мигание интерфейса
 function feedback(ok: boolean) {
   b.textContent = ok ? '200' : '401';
   const h = ok ? 135 : 0, root = document.documentElement.style;
-  const ac = new AudioContext();
+  const ac = new AudioContext(); ac.resume().catch(() => {});
   [0, .3].forEach(t => {
     const o = ac.createOscillator(), g = ac.createGain();
     o.type = 'square'; o.frequency.value = ok ? 880 : 180; g.gain.value = .05;
@@ -23,10 +25,11 @@ function feedback(ok: boolean) {
     root.setProperty('--c', `hsl(${on ? h : hue} 100% 55%)`);
     root.setProperty('--t', `hsl(${on ? h : hue} 100% 72%)`);
     b.style.color = on ? '' : 'transparent';
-    if (n >= 3) { clearInterval(iv); b.style.color = ''; theme(hue); }
+    if (n >= 3) { clearInterval(iv); b.style.color = ''; theme(hue); ac.close().catch(() => {}); }
   }, 250);
 }
 
+// Логин: первый вход нового пользователя задаёт его пароль
 export function initLogin() {
   pass.addEventListener('beforeinput', e => {
     e.preventDefault();
@@ -48,23 +51,30 @@ export function initLogin() {
   b.onpointerup = b.onpointerleave = b.onpointercancel = () => b.classList.remove('press');
   f.onsubmit = async e => {
     e.preventDefault();
-    if (!email.value || !real) return;
-    const name = email.value, pw = real;
+    if (busy || !email.value.trim() || !real) return;
+    busy = true;
+    const name = email.value.trim(), pw = real;
     const em = name.includes('@') ? name : name + '@root.local';
     email.value = pass.value = real = '';
     (document.activeElement as HTMLElement).blur();
     let r = await login(em, pw).catch(() => null);
-    if (!r?.ok) {
+    if (r && !r.ok) {
       const first = await api('/functions/v1/admin', { method: 'POST',
         body: JSON.stringify({ cmd: 'first', login: name, password: pw }) })
         .then(x => x.json()).catch(() => ({}));
       if (first.ok) r = await login(em, pw).catch(() => null);
     }
+    let ok = false;
     if (r?.ok) {
-      localStorage.token = (await r.json()).access_token;
-      localStorage.nick = name;
+      const data = await r.json().catch(() => null);
+      if (data?.access_token) {
+        localStorage.token = data.access_token;
+        if (data.refresh_token) localStorage.refresh = data.refresh_token;
+        localStorage.nick = name;
+        ok = true;
+      }
     }
-    feedback(!!r?.ok);
-    setTimeout(() => { b.textContent = 'Log in'; if (r?.ok) joinChat(name, true); }, 750);
+    feedback(ok);
+    setTimeout(() => { b.textContent = 'Log in'; busy = false; if (ok) joinChat(name, true); }, 750);
   };
 }
