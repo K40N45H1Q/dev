@@ -49,8 +49,26 @@ export async function command(v: string) {
     document.documentElement.style.setProperty('--gap', n + 'px');
     return sys('gap ' + n);
   }
+  if (c === '/set' || c === '/get' || c === '/reset') {
+    const keys: Record<string, [string, string]> = {
+      gap: ['--gap', 'px'], radius: ['--radius', 'px'], border: ['--border', 'px'],
+      glow: ['--glow', 'px'], line: ['--line', ''], navop: ['--navop', ''],
+      matrixop: ['--matrixop', ''] };
+    if (c === '/reset') {
+      Object.values(keys).forEach(([v]) => document.documentElement.style.removeProperty(v));
+      localStorage.removeItem('settings');
+      return sys('settings reset');
+    }
+    if (c === '/get') return sys(Object.keys(keys).join(' '));
+    const k = keys[a], n = parseFloat(b);
+    if (!k || !(n >= 0 && n <= 100)) return sys('usage: /set gap|radius|border|glow|line|navop|matrixop N');
+    document.documentElement.style.setProperty(k[0], n + k[1]);
+    const all = JSON.parse(localStorage.settings || '{}');
+    all[a] = n + k[1]; localStorage.settings = JSON.stringify(all);
+    return sys(a + ' ' + n);
+  }
   if (c === '/help') {
-    const base = '/help /fontsize N /gap N /passwd old new /amnesia /syscol #rrggbb /logout';
+    const base = '/help /set key N /get /reset /fontsize N /gap N /passwd old new /amnesia /syscol #rrggbb /logout';
     return sys(nick === 'root' ? base + ' /new login /del login /users' : base);
   }
   if (!['/users', '/new', '/del'].includes(c)) return sys('unknown command');
