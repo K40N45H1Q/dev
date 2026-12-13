@@ -1,7 +1,7 @@
 :root{--c:hsl(135 100% 55%);--t:hsl(135 100% 72%)}
 *{box-sizing:border-box;margin:0;user-select:none;-webkit-user-select:none}
 body{position:fixed;inset:0;overflow:hidden;overscroll-behavior:none;touch-action:none;background:#000;font-family:Hack,monospace}
-#frame{transition:height .3s,top .3s;position:fixed;left:12px;right:12px;top:12px;border:2px solid var(--c);display:flex;justify-content:center;align-items:center;padding:12px}
+#frame{transition:height .3s,top .3s;position:fixed;left:12px;right:12px;top:12px;border:2px solid var(--c);display:flex;justify-content:center;align-items:center;padding:0}
 form{width:100%;max-width:384px;display:flex;flex-direction:column;gap:12px}
 input,button{font-family:inherit;width:100%;background:#000;color:var(--t);text-align:center;border:2px solid var(--c);padding:12px 14px;font-size:16px;line-height:1.6;outline:none}
 input{user-select:text;-webkit-user-select:text;caret-color:transparent}
