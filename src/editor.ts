@@ -19,14 +19,14 @@ export function openEditor() {
       if (!st) { st = document.createElement('style'); st.id = 'usercss'; document.head.append(st); }
       st.textContent = ta.value; localStorage.usercss = ta.value;
     };
-    ta.oninput = () => {
+    ta.oninput = ta.onkeyup = () => {
       apply();
       const word = ta.value.slice(0, ta.selectionStart).match(/[\w-]+$/)?.[0] || '';
       hint.innerHTML = '';
       if (word.length < 2) return;
       PROPS.filter(p => p.startsWith(word) && p !== word).slice(0, 6).forEach(p => {
         const b = document.createElement('button'); b.type = 'button'; b.textContent = p;
-        b.onclick = () => {
+        b.onpointerdown = e => { e.preventDefault();
           const s = ta.selectionStart;
           ta.setRangeText(p + ': ', s - word.length, s, 'end');
           ta.focus(); apply(); hint.innerHTML = '';
