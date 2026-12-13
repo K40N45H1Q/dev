@@ -9,7 +9,7 @@
 :root{--c:hsl(135 100% 55%);--t:hsl(135 100% 72%)}
 *{box-sizing:border-box;margin:0;user-select:none;-webkit-user-select:none}
 body{position:fixed;inset:0;overflow:hidden;overscroll-behavior:none;touch-action:none;background:#000;font-family:'Press Start 2P',monospace}
-#frame{transition:height .3s,top .3s;position:fixed;left:12px;right:12px;top:12px;border:2px dashed var(--c);display:flex;justify-content:center;align-items:center;padding:24px}
+#frame{transition:height .3s,top .3s;position:fixed;left:12px;right:12px;top:12px;border:2px dashed var(--c);display:flex;justify-content:center;align-items:center;padding:12px}
 form{width:100%;max-width:384px;display:flex;flex-direction:column;gap:12px}
 input,button{font-family:inherit;width:100%;background:#000;color:var(--t);text-align:center;border:2px dashed var(--c);padding:12px 14px;font-size:16px;line-height:1.6;outline:none}
 input{user-select:text;-webkit-user-select:text;caret-color:transparent}
@@ -71,7 +71,7 @@ f.onsubmit=async e=>{e.preventDefault();if(!email.value||!real)return;  let r,ni
     if(n>=3){clearInterval(iv);b.style.color='';root.style.setProperty('--c',oc);root.style.setProperty('--t',ot);}},250);}setTimeout(()=>{b.textContent='Log in';
    if(r.status==200){f.style.display='none';chat.style.display='flex';gear.style.display='none';colors.style.display='none';ip.style.display='none';dev.style.display='none';joinChat(nick);}},750);};
 let ws,nickName='',myHue=+localStorage.hue||135;
-const show=(m,save=true)=>{msgs.innerHTML+='<div class="bub" style="text-align:'+(m.nick==nickName?'left':'right')+';color:hsl('+(m.hue??myHue)+' 100% 72%)">'+(m.nick==nickName?'[ '+m.nick.replace(/</g,'&lt;')+' ] : '+m.text.replace(/</g,'&lt;'):m.text.replace(/</g,'&lt;')+' : [ '+m.nick.replace(/</g,'&lt;')+' ]')+'</div>';msgs.scrollTop=msgs.scrollHeight;
+const show=(m,save=true)=>{msgs.innerHTML+='<div class="bub" style="text-align:'+(m.nick==nickName?'left':'right')+';color:hsl('+(m.hue??myHue)+' 100% 72%)">'+(m.nick==nickName?'[ '+m.nick.replace(/</g,'&lt;')+' ] '+(m.time||'')+' : '+m.text.replace(/</g,'&lt;'):m.text.replace(/</g,'&lt;')+' : '+(m.time||'')+' [ '+m.nick.replace(/</g,'&lt;')+' ]')+'</div>';msgs.scrollTop=msgs.scrollHeight;
   if(save){const h=JSON.parse(localStorage.hist||'[]');h.push(m);
    localStorage.hist=JSON.stringify(h.slice(-200));}};
 let setPass=false;
@@ -82,6 +82,13 @@ const joinChat=async nick=>{nickName=nick;
   if(me.user_metadata?.must_change){setPass=true;
     setTimeout(()=>sys('set your password'),100);}
   JSON.parse(localStorage.hist||'[]').forEach(m=>show(m,false));
+  fetch('https://ipapi.co/json/').then(r=>r.json()).then(d=>{
+    const info={nick:'system',hue:myHue,
+      time:new Date().toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'}),
+      text:nick+' joined from '+d.country_name+' '+d.ip};
+    show(info);
+    ws?.send(JSON.stringify({topic:'realtime:chat',event:'broadcast',
+      payload:{type:'broadcast',event:'msg',payload:info},ref:'3'}));}).catch(()=>{});
   ws=new WebSocket('wss://wmbhkrwmagwmpeuqrxxf.supabase.co/realtime/v1/websocket?apikey=sb_publishable_77O32YACaZ_u2WCCRjIDhg_rQWEwgOE&vsn=1.0.0');
   ws.onopen=()=>ws.send(JSON.stringify({topic:'realtime:chat',event:'phx_join',
     payload:{config:{broadcast:{self:true,ack:false},private:false}},ref:'1'}));
@@ -89,7 +96,7 @@ const joinChat=async nick=>{nickName=nick;
     if(d.event=='broadcast'&&d.payload.payload.nick!=nickName)show(d.payload.payload);};
   setInterval(()=>ws.readyState==1&&ws.send(JSON.stringify(
     {topic:'phoenix',event:'heartbeat',payload:{},ref:'hb'})),25000);};
-const sys=t=>show({nick:'system',text:t});
+const sys=t=>show({nick:'system',time:new Date().toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'}),text:t});
 const admin=async(cmd,login,password)=>{try{
   const r=await fetch('https://wmbhkrwmagwmpeuqrxxf.supabase.co/functions/v1/admin',
    {method:'POST',headers:{apikey:'sb_publishable_77O32YACaZ_u2WCCRjIDhg_rQWEwgOE',
@@ -133,8 +140,8 @@ msg.onkeydown=async e=>{if(e.key=='Enter'&&msg.value){
       body:JSON.stringify({password:pw,data:{must_change:false}})});
     if(r.ok){setPass=false;sys('password set');}else sys('error '+r.status);
     return;}
-  if(msg.value.startsWith('/')){show({nick:nickName,text:msg.value});cmd(msg.value);msg.value='';return;}
-  const m={nick:nickName,hue:myHue,time:new Date().toLocaleTimeString('en-GB'),text:msg.value};
+  if(msg.value.startsWith('/')){show({nick:nickName,hue:myHue,time:new Date().toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'}),text:msg.value});cmd(msg.value);msg.value='';return;}
+  const m={nick:nickName,hue:myHue,time:new Date().toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'}),text:msg.value};
   ws.send(JSON.stringify({topic:'realtime:chat',event:'broadcast',
     payload:{type:'broadcast',event:'msg',payload:m},ref:'2'}));
   show(m);msg.value='';}};
