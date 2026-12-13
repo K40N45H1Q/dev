@@ -10,7 +10,7 @@ export function initScreen() {
     frame.style.height = (h - 24) + 'px';
   };
   const setTop = () =>
-    frame.style.top = ((focused ? visualViewport!.offsetTop : 0) + 12) + 'px';
+    frame.style.top = (Math.max(0, focused ? visualViewport!.offsetTop : 0) + 12) + 'px';
   document.addEventListener('pointerdown', e => {
     if ((e.target as HTMLElement).tagName !== 'INPUT' &&
         document.activeElement?.tagName === 'INPUT') e.preventDefault();
