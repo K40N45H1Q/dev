@@ -13,10 +13,19 @@ export function initTheme() {
     const h = i * 45, s = document.createElement('button');
     s.type = 'button';
     s.style.borderColor = s.style.color = `hsl(${h} 100% 55%)`;
+    s.style.transitionDelay = (i * 60) + 'ms';
     s.onclick = () => theme(h);
     colors.append(s);
   }
   theme(hue);
   const gear = $('gear');
-  gear.onclick = () => colors.style.display = colors.style.display === 'flex' ? 'none' : 'flex';
+  gear.onclick = () => {
+    if (colors.classList.contains('open')) {
+      colors.classList.remove('open');
+      setTimeout(() => colors.style.display = 'none', 620);
+    } else {
+      colors.style.display = 'flex';
+      requestAnimationFrame(() => colors.classList.add('open'));
+    }
+  };
 }
