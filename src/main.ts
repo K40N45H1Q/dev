@@ -20,3 +20,18 @@ fetch('https://ipapi.co/json/').then(r => r.json()).then(d => {
 if (localStorage.gap) document.documentElement.style.setProperty('--gap', localStorage.gap + 'px');
 if (localStorage.fontsize) $('msgs').style.fontSize = localStorage.fontsize + 'px';
 if (localStorage.token && localStorage.nick) joinChat(localStorage.nick);
+
+const cv = $<HTMLCanvasElement>('matrix'), cx = cv.getContext('2d')!;
+let drops: number[] = [];
+const resize = () => { cv.width = innerWidth; cv.height = innerHeight;
+  drops = Array(Math.floor(cv.width / 16)).fill(0).map(() => Math.random() * cv.height / 16); };
+resize(); addEventListener('resize', resize);
+setInterval(() => {
+  cx.fillStyle = 'rgba(0,0,0,.08)'; cx.fillRect(0, 0, cv.width, cv.height);
+  cx.fillStyle = getComputedStyle(document.documentElement).getPropertyValue('--c');
+  cx.font = '16px Hack,monospace';
+  drops.forEach((y, i) => {
+    cx.fillText(Math.random() > .5 ? '1' : '0', i * 16, y * 16);
+    drops[i] = y * 16 > cv.height && Math.random() > .98 ? 0 : y + 1;
+  });
+}, 50);
