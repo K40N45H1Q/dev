@@ -42,8 +42,15 @@ export async function command(v: string) {
     document.documentElement.style.setProperty('--msgap', n + 'px');
     return sys('message gap ' + n);
   }
+  if (c === '/fgap') {
+    const n = +a;
+    if (!(n >= 0 && n <= 64)) return sys('usage: /fgap 0-64');
+    localStorage.fgap = a;
+    document.documentElement.style.setProperty('--fgap', n + 'px');
+    return sys('frame gap ' + n);
+  }
   if (c === '/help') {
-    const base = '/help /fontsize N /msgap N /passwd old new /amnesia /syscol #rrggbb /logout';
+    const base = '/help /fontsize N /msgap N /fgap N /passwd old new /amnesia /syscol #rrggbb /logout';
     return sys(nick === 'root' ? base + ' /new login /del login /users' : base);
   }
   if (nick !== 'root') return sys('denied');
