@@ -44,9 +44,10 @@ function show(m, save = true) {
   div.style.textAlign = own ? 'left' : 'right';
   const col = m.color || `hsl(${h} 100% 72%)`;
   div.style.color = col;
-  div.style.borderLeft = own ? `2px dashed ${col}` : '';
-  div.style.borderRight = own ? '' : `2px dashed ${col}`;
-  div.style.padding = own ? '0 0 0 8px' : '0 8px 0 0';
+  div.style.borderLeft = own ? `2px solid ${col}` : '';
+  div.style.borderRight = own ? '' : `2px solid ${col}`;
+  div.style.padding = '6px 8px';
+  div.style.background = (m.color || `hsl(${h} 100% 55%)`) + '22';
   div.textContent = own
     ? `${m.nick}@chat:~$ ${m.text}`
     : `${m.text} : ${m.nick}@chat`;
@@ -68,7 +69,7 @@ async function joinChat(name, announce = false) {
   f.style.display = 'none'; chat.style.display = 'flex';
   gear.style.display = colors.style.display = 'none';
   $('ip').style.display = $('dev').style.display = 'none';
-  JSON.parse(localStorage.hist || '[]').forEach(m => show(m, false));
+  JSON.parse(localStorage.hist || '[]').filter(m => !/ joined$/.test(m.text)).forEach(m => show(m, false));
 
   const me = await api('/auth/v1/user').then(r => r.json()).catch(() => ({}));
   if (me.user_metadata?.must_change) { setPass = true; sys('set your password'); }
@@ -79,7 +80,7 @@ async function joinChat(name, announce = false) {
       payload: {config: {broadcast: {self: false, ack: false}, private: false}}, ref: '1'}));
     if (announce) {
       const info = {nick: 'system', hue, time: time(), text: nick + ' joined'};
-      show(info); broadcast(info);
+      show(info, false); broadcast(info);
     }
   };
   ws.onmessage = e => {
