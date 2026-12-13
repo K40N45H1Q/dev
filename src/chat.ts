@@ -85,6 +85,21 @@ export function initSend(command: (v: string) => void) {
     if (v.startsWith('/')) command(v);
     else broadcast({ nick, hue, text: v });
   };
-  msg.onkeydown = e => { if (e.key === 'Enter') sendMsg(); };
+  const cmds = ['/help', '/fontsize', '/passwd', '/amnesia', '/syscol', '/logout',
+    ...(nick === 'root' ? ['/new', '/del', '/users'] : [])];
+  const box = $('suggest');
+  msg.oninput = () => {
+    const v = msg.value;
+    box.innerHTML = '';
+    if (!v.startsWith('/') || v.includes(' ')) { box.style.display = 'none'; return; }
+    cmds.filter(c => c.startsWith(v)).forEach(c => {
+      const btn = document.createElement('button');
+      btn.type = 'button'; btn.textContent = c;
+      btn.onclick = () => { msg.value = c + ' '; box.style.display = 'none'; msg.focus(); };
+      box.append(btn);
+    });
+    box.style.display = box.children.length ? 'flex' : 'none';
+  };
+  msg.onkeydown = e => { if (e.key === 'Enter') { box.style.display = 'none'; sendMsg(); } };
   $('send').onclick = sendMsg;
 }
