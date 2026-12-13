@@ -259,7 +259,7 @@ document.addEventListener('pointerdown', e => {
 }, true);
 document.addEventListener('focusin', e => {
   if (e.target.tagName !== 'INPUT') return;
-  focused = true; setH(baseH - kb); setTop();
+  focused = true; setH(baseH - kb); setTop(); setTimeout(() => msgs.scrollTop = msgs.scrollHeight, 350);
 });
 document.addEventListener('focusout', e => {
   if (e.relatedTarget?.tagName !== 'INPUT') { focused = false; setH(baseH); setTop(); }
@@ -268,7 +268,7 @@ setH(baseH); setTop();
 (function loop() {
   const v = visualViewport; setTop();
   if (!focused) { baseH = innerHeight; setH(baseH); }
-  else if (baseH - v.height > 100) { kb = baseH - v.height; localStorage.kb6 = kb; setH(v.height); }
+  else if (baseH - v.height > 100) { kb = baseH - v.height; localStorage.kb6 = kb; setH(v.height); msgs.scrollTop = msgs.scrollHeight; }
   document.activeElement?._upd?.();
   requestAnimationFrame(loop);
 })();
