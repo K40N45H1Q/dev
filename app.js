@@ -62,7 +62,7 @@ const broadcast = m => ws?.readyState === 1 && ws.send(JSON.stringify({
   topic: 'realtime:chat', event: 'broadcast',
   payload: {type: 'broadcast', event: 'msg', payload: m}, ref: '2'}));
 
-async function joinChat(name) {
+async function joinChat(name, announce = false) {
   nick = name;
   f.style.display = 'none'; chat.style.display = 'flex';
   gear.style.display = colors.style.display = 'none';
@@ -76,8 +76,10 @@ async function joinChat(name) {
   ws.onopen = () => {
     ws.send(JSON.stringify({topic: 'realtime:chat', event: 'phx_join',
       payload: {config: {broadcast: {self: false, ack: false}, private: false}}, ref: '1'}));
-    const info = {nick: 'system', hue, time: time(), text: nick + ' joined'};
-    show(info); broadcast(info);
+    if (announce) {
+      const info = {nick: 'system', hue, time: time(), text: nick + ' joined'};
+      show(info); broadcast(info);
+    }
   };
   ws.onmessage = e => {
     const d = JSON.parse(e.data);
@@ -133,7 +135,7 @@ f.onsubmit = async e => {
     localStorage.nick = name;
   }
   feedback(r.ok);
-  setTimeout(() => { b.textContent = 'Log in'; if (r.ok) joinChat(name); }, 750);
+  setTimeout(() => { b.textContent = 'Log in'; if (r.ok) joinChat(name, true); }, 750);
 };
 b.onpointerdown = () => b.classList.add('press');
 b.onpointerup = b.onpointerleave = b.onpointercancel = () => b.classList.remove('press');
