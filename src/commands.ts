@@ -35,8 +35,15 @@ export async function command(v: string) {
     $('msgs').style.fontSize = n + 'px';
     return sys('font size ' + n);
   }
+  if (c === '/msgap') {
+    const n = +a;
+    if (!(n >= 0 && n <= 64)) return sys('usage: /msgap 0-64');
+    localStorage.msgap = a;
+    document.documentElement.style.setProperty('--msgap', n + 'px');
+    return sys('message gap ' + n);
+  }
   if (c === '/help') {
-    const base = '/help /fontsize N /passwd old new /amnesia /syscol #rrggbb /logout';
+    const base = '/help /fontsize N /msgap N /passwd old new /amnesia /syscol #rrggbb /logout';
     return sys(nick === 'root' ? base + ' /new login /del login /users' : base);
   }
   if (nick !== 'root') return sys('denied');
