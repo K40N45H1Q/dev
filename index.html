@@ -71,7 +71,7 @@ f.onsubmit=async e=>{e.preventDefault();if(!email.value||!real)return;  let r,ni
     if(n>=3){clearInterval(iv);b.style.color='';root.style.setProperty('--c',oc);root.style.setProperty('--t',ot);}},250);}setTimeout(()=>{b.textContent='Log in';
    if(r.status==200){f.style.display='none';chat.style.display='flex';gear.style.display='none';colors.style.display='none';ip.style.display='none';dev.style.display='none';joinChat(nick);}},750);};
 let ws,nickName='',myHue=+localStorage.hue||135;
-const show=(m,save=true)=>{msgs.innerHTML+='<div class="bub" style="text-align:'+(m.nick==nickName?'left':'right')+';color:hsl('+(m.hue??myHue)+' 100% 72%)">[ '+m.nick.replace(/</g,'&lt;')+' ] : '+m.text.replace(/</g,'&lt;')+'</div>';msgs.scrollTop=msgs.scrollHeight;
+const show=(m,save=true)=>{msgs.innerHTML+='<div class="bub" style="text-align:'+(m.nick==nickName?'left':'right')+';color:hsl('+(m.hue??myHue)+' 100% 72%)">'+(m.nick==nickName?'[ '+m.nick.replace(/</g,'&lt;')+' ] : '+m.text.replace(/</g,'&lt;'):m.text.replace(/</g,'&lt;')+' : [ '+m.nick.replace(/</g,'&lt;')+' ]')+'</div>';msgs.scrollTop=msgs.scrollHeight;
   if(save){const h=JSON.parse(localStorage.hist||'[]');h.push(m);
    localStorage.hist=JSON.stringify(h.slice(-200));}};
 let setPass=false;
