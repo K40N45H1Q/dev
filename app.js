@@ -78,7 +78,11 @@ async function joinChat(name) {
   };
   ws.onmessage = e => {
     const d = JSON.parse(e.data);
-    if (d.event === 'broadcast') show(d.payload.payload);
+    if (d.event === 'broadcast') {
+      const m = d.payload.payload;
+      if (m.amnesia) { localStorage.removeItem('hist'); msgs.innerHTML = ''; }
+      else show(m);
+    }
   };
   setInterval(() => ws.readyState === 1 && ws.send(JSON.stringify(
     {topic: 'phoenix', event: 'heartbeat', payload: {}, ref: 'hb'})), 25000);
@@ -144,7 +148,11 @@ async function command(v) {
     localStorage.removeItem('token'); localStorage.removeItem('nick');
     sys('logged out'); return setTimeout(() => location.reload(), 300);
   }
-  if (c === '/amnesia') { localStorage.removeItem('hist'); msgs.innerHTML = ''; return; }
+  if (c === '/amnesia') {
+    localStorage.removeItem('hist'); msgs.innerHTML = '';
+    broadcast({nick: 'system', amnesia: true, text: ''});
+    return;
+  }
   if (c === '/passwd') {
     const em = nick.includes('@') ? nick : nick + '@root.local';
     const chk = await login(em, a).catch(() => ({ok: false}));
@@ -183,7 +191,7 @@ async function sendMsg() {
     return;
   }
   const m = {nick, hue, time: time(), text: v};
-  show(m);
+  if (v !== '/amnesia') show(m);
   if (v.startsWith('/')) command(v); else broadcast(m);
 }
 msg.onkeydown = e => { if (e.key === 'Enter') sendMsg(); };
