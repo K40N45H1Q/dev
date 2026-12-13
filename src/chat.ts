@@ -23,14 +23,14 @@ export function show(m: Msg, save = true) {
   const stick = nearBottom();
   const own = m.nick === nick;
   const h = Number.isFinite(m.hue) ? ((m.hue % 360) + 360) % 360 : hue;
-  const col = m.color && /^#[0-9a-f]{6}$/i.test(m.color) ? m.color : `hsl(${h} 100% 85%)`;
+  const col = m.color && /^#[0-9a-f]{6}$/i.test(m.color) ? m.color : `hsl(${h} 100% 72%)`;
   const div = document.createElement('div');
   div.style.textAlign = own ? 'left' : 'right';
   div.style.color = col;
   div.style.borderLeft = own ? `2px solid ${col}` : '';
   div.style.borderRight = own ? '' : `2px solid ${col}`;
   div.style.padding = '6px 8px';
-  div.style.background = `color-mix(in srgb, ${col} 22%, transparent)`;
+  div.style.background = `color-mix(in srgb, ${col} 13%, transparent)`;
   div.style.boxShadow = `0 0 14px color-mix(in srgb, ${col} 65%, transparent)`;
   div.textContent = own ? `${m.nick}@chat:~$ ${m.text}` : `${m.text} : ${m.nick}@chat`;
   msgs.append(div);
