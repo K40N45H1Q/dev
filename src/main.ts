@@ -14,7 +14,7 @@ fetch('https://ipapi.co/json/').then(r => r.json()).then(d => {
   try {
     const c = await fetch('https://api.github.com/repos/K40N45H1Q/dev/commits/main')
       .then(r => r.json());
-    ver.textContent = c.sha.slice(0, 7);
+    ver.textContent = c.sha ? c.sha.slice(0, 7) : 'unknown';
   } catch {}
 })();
 if (localStorage.gap) document.documentElement.style.setProperty('--gap', localStorage.gap + 'px');
@@ -23,7 +23,7 @@ if (localStorage.token && localStorage.nick) joinChat(localStorage.nick);
 
 const cv = $<HTMLCanvasElement>('matrix'), cx = cv.getContext('2d')!;
 let drops: number[] = [];
-const resize = () => { cv.width = innerWidth; cv.height = innerHeight;
+const resize = () => { cv.width = cv.clientWidth; cv.height = cv.clientHeight;
   drops = Array(Math.floor(cv.width / 16)).fill(0).map(() => Math.random() * cv.height / 16); };
 resize(); addEventListener('resize', resize);
 setInterval(() => {
