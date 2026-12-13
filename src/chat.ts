@@ -19,7 +19,7 @@ export function show(m: Msg, save = true) {
   div.style.boxShadow = `0 0 10px color-mix(in srgb, ${col} 45%, transparent)`;
   div.textContent = own ? `${m.nick}@chat:~$ ${m.text}` : `${m.text} : ${m.nick}@chat`;
   msgs.append(div);
-  msgs.scrollTop = msgs.scrollHeight;
+  scrollDown();
   if (save) {
     const hist = JSON.parse(localStorage.hist || '[]');
     hist.push(m);
@@ -32,12 +32,18 @@ export const broadcast = (m: Msg) => ws?.readyState === 1 && ws.send(JSON.string
   topic: 'realtime:chat', event: 'broadcast',
   payload: { type: 'broadcast', event: 'msg', payload: m }, ref: '2' }));
 export const clearChat = () => { localStorage.removeItem('hist'); msgs.innerHTML = ''; };
-export const scrollDown = () => msgs.scrollTop = msgs.scrollHeight;
+let offset = 0;
+const applyOffset = () => {
+  const max = Math.max(0, msgs.scrollHeight - msgs.clientHeight);
+  offset = Math.min(Math.max(0, offset), max);
+  [...msgs.children].forEach(c => (c as HTMLElement).style.transform = `translateY(${-offset}px)`);
+};
+export const scrollDown = () => { offset = 1e9; applyOffset(); };
 export function initNav() {
-  $('up').onclick = () => msgs.scrollBy({ top: -msgs.clientHeight, behavior: 'smooth' });
-  $('down').onclick = () => msgs.scrollBy({ top: msgs.clientHeight, behavior: 'smooth' });
-  msgs.addEventListener('wheel', e => e.preventDefault(), { passive: false });
-  msgs.addEventListener('touchmove', e => e.preventDefault(), { passive: false });
+  $('up').onclick = () => { offset -= msgs.clientHeight; applyOffset(); };
+  $('down').onclick = () => { offset += msgs.clientHeight; applyOffset(); };
+  document.addEventListener('wheel', e => e.preventDefault(), { passive: false });
+  document.addEventListener('touchmove', e => e.preventDefault(), { passive: false });
 }
 
 export async function joinChat(name: string, announce = false) {
