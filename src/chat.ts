@@ -31,7 +31,6 @@ export function show(m: Msg, save = true) {
   div.style.borderRight = own ? '' : `2px solid ${col}`;
   div.style.padding = '6px 8px';
   div.style.background = `color-mix(in srgb, ${col} 13%, transparent)`;
-  div.style.boxShadow = `0 0 14px color-mix(in srgb, ${col} 65%, transparent)`;
   div.textContent = own ? `${m.nick}@chat:~$ ${m.text}` : `${m.text} : ${m.nick}@chat`;
   msgs.append(div);
   while (msgs.children.length > 200) msgs.firstElementChild?.remove();
