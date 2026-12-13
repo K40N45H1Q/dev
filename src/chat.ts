@@ -50,7 +50,7 @@ export async function joinChat(name: string, announce = false) {
   nick = name;
   $('f').style.display = 'none'; $('chat').style.display = 'flex';
   $('gear').style.display = $('colors').style.display = 'none'; $('nav').style.display = 'flex';
-  $('ip').style.display = $('dev').style.display = 'none';
+  $('ip').style.display = $('dev').style.display = $('ver').style.display = 'none';
   JSON.parse(localStorage.hist || '[]')
     .filter((m: Msg) => !/ joined$/.test(m.text)).forEach((m: Msg) => show(m, false));
   const me = await api('/auth/v1/user').then(r => r.json()).catch(() => ({}));
