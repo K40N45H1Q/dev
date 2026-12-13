@@ -21,6 +21,11 @@ Deno.serve(async (req) => {
     headers: { apikey: anon, Authorization: req.headers.get("Authorization") ?? "" } });
   const user = await me.json().catch(() => ({}));
   if (user.email !== "root@root.local") return json({ ok: false, status: 403 });
+  if (cmd === "users") {
+    const list = await (await fetch(`${url}/auth/v1/admin/users?per_page=1000`, { headers })).json();
+    return json({ ok: true, users: (list.users ?? []).map((u: any) =>
+      u.email.replace("@root.local", "")) });
+  }
   if (cmd === "new") {
     const r = await fetch(`${url}/auth/v1/admin/users`, { method: "POST", headers,
       body: JSON.stringify({ email: `${login}@root.local`, password, email_confirm: true,
