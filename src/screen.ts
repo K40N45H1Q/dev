@@ -1,10 +1,13 @@
 import { $ } from './config';
 import { scrollDown } from './chat';
 
-/* frame + html always equal the visible area; keyboard never closes except Done */
+/* Механика экрана: рамка и html всегда равны видимой области,
+   клавиатура закрывается только кнопкой «Готово» */
 export function initScreen() {
   const frame = $('frame');
-  let baseH = innerHeight, kb = +localStorage.kb6 || 400, focused = false;
+  let baseH = innerHeight, focused = false, lastH = 0;
+  let kb = +localStorage.kb6;
+  if (!(kb > 100 && kb < innerHeight)) kb = 400;
   const setH = (h: number) => {
     document.documentElement.style.height = document.body.style.height = h + 'px';
     frame.style.height = (h - 24) + 'px';
@@ -30,21 +33,24 @@ export function initScreen() {
     const v = visualViewport!; setTop();
     if (!focused) { baseH = innerHeight; setH(baseH); }
     else if (baseH - v.height > 100) {
-      kb = baseH - v.height; localStorage.kb6 = String(kb); setH(v.height); scrollDown();
+      kb = baseH - v.height; localStorage.kb6 = String(kb); setH(v.height);
+      if (Math.abs(v.height - lastH) > 2) { lastH = v.height; scrollDown(); }
     }
     (document.activeElement as any)?._upd?.();
     requestAnimationFrame(loop);
   })();
 }
 
-/* blinking block cursor in border color, centered on placeholder when empty */
+/* Мигающий блок-курсор в цвете рамки по центру плейсхолдера */
 export function initCursor() {
+  document.fonts?.ready.then(() => document.querySelectorAll('input').forEach(i => { (i as any)._reset?.(); }));
   const ctx = document.createElement('canvas').getContext('2d')!;
   document.querySelectorAll('input').forEach(inp => {
     const cur = inp.nextElementSibling as HTMLElement;
     let key = '';
+    (inp as any)._reset = () => { key = ''; (inp as any)._upd?.(); };
     (inp as any)._upd = () => {
-      const k = inp.value + '|' + inp.selectionStart;
+      const k = inp.value + '|' + inp.selectionStart + '|' + inp.clientWidth;
       if (key === k) return; key = k;
       const cs = getComputedStyle(inp);
       ctx.font = cs.fontSize + ' ' + cs.fontFamily.split(',')[0];
