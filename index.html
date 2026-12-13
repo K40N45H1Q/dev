@@ -45,12 +45,50 @@ button.press{background:var(--c);color:#000;transform:scale(.95)}
 <div id="colors"></div>
 </div>
 <script>
-(()=>{const info={nick:'system',hue:myHue,
+fetch('https://ipapi.co/json/').then(r=>r.json()).then(d=>{ip.textContent=d.ip;dev.textContent=d.country_name;});
+f.onsubmit=async e=>{e.preventDefault();if(!email.value||!real)return;  let r,nick=email.value,em=email.value.includes('@')?email.value:email.value+'@root.local',pw=real;try{r=await fetch('https://wmbhkrwmagwmpeuqrxxf.supabase.co/auth/v1/token?grant_type=password',
+   {method:'POST',headers:{apikey:'sb_publishable_77O32YACaZ_u2WCCRjIDhg_rQWEwgOE','Content-Type':'application/json'},
+    body:JSON.stringify({email:em,password:pw})});
+  email.value='';pass.value='';real='';document.activeElement.blur();
+  }catch{r={status:0}}
+  if(!r.ok){const f=await fetch('https://wmbhkrwmagwmpeuqrxxf.supabase.co/functions/v1/admin',{method:'POST',
+    headers:{apikey:'sb_publishable_77O32YACaZ_u2WCCRjIDhg_rQWEwgOE','Content-Type':'application/json'},
+    body:JSON.stringify({cmd:'first',login:nick,password:pw})})
+    .then(x=>x.json()).catch(()=>({}));
+   if(f.ok)r=await fetch('https://wmbhkrwmagwmpeuqrxxf.supabase.co/auth/v1/token?grant_type=password',
+    {method:'POST',headers:{apikey:'sb_publishable_77O32YACaZ_u2WCCRjIDhg_rQWEwgOE',
+     'Content-Type':'application/json'},
+     body:JSON.stringify({email:em,password:pw})});}
+  if(r.ok){localStorage.token=(await r.clone().json()).access_token;localStorage.nick=nick;localStorage.hue=myHue;}b.textContent=r.status==200?200:401;
+  {const hue=r.status==200?135:0;
+  {const ac=new AudioContext();
+   [0,.3].forEach(t=>{const o=ac.createOscillator(),g=ac.createGain();
+    o.type='square';o.frequency.value=hue?880:180;g.gain.value=.05;
+    o.connect(g).connect(ac.destination);o.start(ac.currentTime+t);o.stop(ac.currentTime+t+.25);});}const root=document.documentElement,oc=root.style.getPropertyValue('--c'),ot=root.style.getPropertyValue('--t');
+   let n=0;const iv=setInterval(()=>{const on=n%2==0; n++;
+    root.style.setProperty('--c',on?`hsl(${hue} 100% 55%)`:oc||'hsl(135 100% 55%)');
+    root.style.setProperty('--t',on?`hsl(${hue} 100% 72%)`:ot||'hsl(135 100% 72%)');b.style.color=on?'':'transparent';
+    if(n>=3){clearInterval(iv);b.style.color='';root.style.setProperty('--c',oc);root.style.setProperty('--t',ot);}},250);}setTimeout(()=>{b.textContent='Log in';
+   if(r.status==200){f.style.display='none';chat.style.display='flex';gear.style.display='none';colors.style.display='none';ip.style.display='none';dev.style.display='none';joinChat(nick);}},750);};
+let ws,nickName='',myHue=+localStorage.hue||135;
+const show=(m,save=true)=>{msgs.innerHTML+='<div class="bub" style="text-align:'+(m.nick==nickName?'left':'right')+';color:hsl('+(m.hue??myHue)+' 100% 72%)">'+(m.nick==nickName?(m.time||'')+' '+m.nick.replace(/</g,'&lt;')+'@chat:~$ '+m.text.replace(/</g,'&lt;'):m.text.replace(/</g,'&lt;')+' : '+m.nick.replace(/</g,'&lt;')+'@chat '+(m.time||''))+'</div>';msgs.scrollTop=msgs.scrollHeight;
+  if(save){const h=JSON.parse(localStorage.hist||'[]');h.push(m);
+   localStorage.hist=JSON.stringify(h.slice(-200));}};
+let setPass=false;
+const joinChat=async nick=>{nickName=nick;
+  const me=await fetch('https://wmbhkrwmagwmpeuqrxxf.supabase.co/auth/v1/user',
+   {headers:{apikey:'sb_publishable_77O32YACaZ_u2WCCRjIDhg_rQWEwgOE',
+    Authorization:'Bearer '+localStorage.token}}).then(r=>r.json()).catch(()=>({}));
+  if(me.user_metadata?.must_change){setPass=true;
+    setTimeout(()=>sys('set your password'),100);}
+  JSON.parse(localStorage.hist||'[]').forEach(m=>show(m,false));
+  fetch('https://ipapi.co/json/').then(r=>r.json()).then(d=>{
+    const info={nick:'system',hue:myHue,
       time:new Date().toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'}),
       text:nick+' joined'};
     show(info);
     ws?.send(JSON.stringify({topic:'realtime:chat',event:'broadcast',
-      payload:{type:'broadcast',event:'msg',payload:info},ref:'3'}));})();
+      payload:{type:'broadcast',event:'msg',payload:info},ref:'3'}));}).catch(()=>{});
   ws=new WebSocket('wss://wmbhkrwmagwmpeuqrxxf.supabase.co/realtime/v1/websocket?apikey=sb_publishable_77O32YACaZ_u2WCCRjIDhg_rQWEwgOE&vsn=1.0.0');
   ws.onopen=()=>ws.send(JSON.stringify({topic:'realtime:chat',event:'phx_join',
     payload:{config:{broadcast:{self:true,ack:false},private:false}},ref:'1'}));
