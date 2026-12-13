@@ -5,8 +5,9 @@ import { initLogin } from './login';
 import { initScreen, initCursor } from './screen';
 import { joinChat, initSend, initNav } from './chat';
 import { command } from './commands';
+import { initEditor } from './editor';
 
-initTheme(); initLogin(); initScreen(); initCursor(); initSend(command); initNav();
+initTheme(); initEditor(); initLogin(); initScreen(); initCursor(); initSend(command); initNav();
 // Страна и публичный IP в углах экрана входа
 fetch('https://ipapi.co/json/').then(r => r.json()).then(d => {
   if (d.ip) $('ip').textContent = d.ip;
