@@ -151,7 +151,7 @@ b.onpointerup=b.onpointerleave=b.onpointercancel=()=>b.classList.remove('press')
 Array.from({length:8},(_,i)=>i*45).forEach(h=>{
   const c=`hsl(${h} 100% 55%)`,t=`hsl(${h} 100% 72%)`,s=document.createElement('button');
   s.style.setProperty('--s',c);s.style.color=c;s.textContent=h==135?'1':'';
-  s.onclick=()=>{document.documentElement.style.setProperty('--c',c);
+  s.onclick=()=>{myHue=h;localStorage.hue=h;document.documentElement.style.setProperty('--c',c);
     document.documentElement.style.setProperty('--t',t);
     [...colors.children].forEach(x=>x.textContent='');s.textContent='1';};
   colors.append(s);
