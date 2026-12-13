@@ -12,9 +12,9 @@ fetch('https://ipapi.co/json/').then(r => r.json()).then(d => {
 (async () => {
   const ver = $('ver');
   try {
-    const c = await fetch('https://api.github.com/repos/K40N45H1Q/dev/commits/main')
-      .then(r => r.json());
-    ver.textContent = c.sha ? c.sha.slice(0, 7) : 'unknown';
+    const atom = await fetch('https://github.com/K40N45H1Q/dev/commits/main.atom')
+      .then(r => r.text());
+    ver.textContent = atom.match(/Commit\/([0-9a-f]{7})/)?.[1] || 'unknown';
   } catch {}
 })();
 if (localStorage.gap) document.documentElement.style.setProperty('--gap', localStorage.gap + 'px');
