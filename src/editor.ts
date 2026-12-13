@@ -11,7 +11,9 @@ export function openEditor() {
       '<div id="csshint"></div><button id="cssclose" type="button">close</button>';
     $('frame').append(box);
     const ta = $<HTMLTextAreaElement>('css'), hint = $('csshint');
-    ta.value = localStorage.usercss || ':root {\n  --gap: 12px;\n}\n';
+    ta.value = localStorage.usercss || '';
+    if (!ta.value) fetch('style.css?v=' + Date.now()).then(r => r.text())
+      .then(t => { ta.value = t; apply(); });
     const apply = () => {
       let st = document.getElementById('usercss') as HTMLStyleElement;
       if (!st) { st = document.createElement('style'); st.id = 'usercss'; document.head.append(st); }
