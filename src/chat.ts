@@ -150,7 +150,7 @@ export function initSend(command: (v: string) => void) {
     if (v.startsWith('/')) command(v);
     else broadcast({ nick, hue, text: v });
   };
-  const cmds = () => ['/help', '/style', '/passwd', '/amnesia', '/logout',
+  const cmds = () => ['/help', '/passwd', '/amnesia', '/logout',
     ...(nick === 'root' ? ['/new', '/del', '/users'] : [])];
   msg.oninput = () => {
     const v = msg.value;
